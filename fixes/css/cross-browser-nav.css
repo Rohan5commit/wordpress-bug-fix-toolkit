@@ -1,0 +1,61 @@
+/**
+ * Cross-Browser Navigation Fix
+ *
+ * Normalizes clickable areas in WordPress navigation menus
+ * across Chrome, Firefox, Safari, and Edge.
+ */
+
+/* Reset inconsistent nav element sizing */
+.elementor-nav-menu li,
+.main-navigation li,
+.site-header nav li {
+  display: flex;
+  align-items: center;
+}
+
+/* Ensure full clickable area on nav links */
+.elementor-nav-menu a,
+.main-navigation a,
+.site-header nav a {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  text-decoration: none;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Fix Firefox padding inconsistency */
+@-moz-document url-prefix() {
+  .elementor-nav-menu a,
+  .main-navigation a {
+    padding: 10px 16px;
+    line-height: 1.4;
+  }
+}
+
+/* Fix Safari flex alignment */
+@supports (-webkit-appearance: none) and (not (-moz-appearance: none)) {
+  .elementor-nav-menu li {
+    -webkit-box-align: center;
+  }
+}
+
+/* Normalize dropdown positioning */
+.elementor-nav-menu .sub-menu,
+.main-navigation .sub-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  min-width: 200px;
+}
+
+/* Mobile touch targets — minimum 44px (WCAG) */
+@media (max-width: 1024px) {
+  .elementor-nav-menu a,
+  .main-navigation a {
+    min-height: 44px;
+    padding: 12px 16px;
+  }
+}

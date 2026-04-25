@@ -1,0 +1,64 @@
+/**
+ * Mobile Header Fix
+ *
+ * Fixes common mobile header spacing and alignment issues
+ * in Elementor-based WordPress sites.
+ */
+
+/* Align header icons (wishlist, account, cart, menu) on same line */
+@media (max-width: 767px) {
+  .elementor-section.site-header .elementor-widget-wrap {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  /* Prevent search bar from pushing icons to next line */
+  .elementor-section.site-header .elementor-search-form {
+    display: none;
+  }
+
+  .elementor-section.site-header .search-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+  }
+
+  /* Normalize icon sizes */
+  .elementor-section.site-header .elementor-icon {
+    font-size: 20px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Fix logo scaling on mobile */
+  .site-header .elementor-widget-site-logo img,
+  .site-header .elementor-widget-theme-site-logo img {
+    max-height: 40px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* Equal spacing between header elements */
+  .site-header .elementor-widget {
+    margin: 0 4px;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .elementor-section.site-header .elementor-widget-wrap {
+    gap: 8px;
+  }
+
+  .site-header .elementor-widget-site-logo img {
+    max-height: 50px;
+  }
+}
